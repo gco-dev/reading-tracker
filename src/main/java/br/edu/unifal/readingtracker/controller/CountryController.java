@@ -36,22 +36,4 @@ public class CountryController {
     public ResponseEntity<Country> findById(@PathVariable Long id) {
         return ResponseEntity.ok(countryService.findById(id));
     }
-
-    @PostMapping
-    public ResponseEntity<Country> create(@RequestBody Country country) {
-        Country created = countryService.create(country);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Country> update(@PathVariable Long id, @RequestBody Country country) {
-        Country updated = countryService.update(id, country);
-        return ResponseEntity.ok(updated);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        countryService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
 }
