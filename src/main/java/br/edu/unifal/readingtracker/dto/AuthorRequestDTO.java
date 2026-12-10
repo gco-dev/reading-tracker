@@ -1,13 +1,14 @@
 package br.edu.unifal.readingtracker.dto;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class AuthorRequestDTO {
 
-    @NotBlank(message = "O nome do autor é obrigatório")
+    @NotBlank(message = "Author name is required")
     private String name;
 
-    @NotNull(message = "O ID do país é obrigatório")
+    @NotNull(message = "Country ID is required")
     private Long countryId;
 
     public AuthorRequestDTO() {
