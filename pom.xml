@@ -11,8 +11,8 @@
 	<groupId>br.edu.unifal</groupId>
 	<artifactId>reading-tracker</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>reading-tracker</name>
+	<description>Reading Tracker Web Application - Ex-Libris</description>
 	<url/>
 	<licenses>
 		<license/>
