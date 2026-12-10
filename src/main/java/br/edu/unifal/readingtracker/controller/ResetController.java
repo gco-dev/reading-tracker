@@ -54,6 +54,6 @@ public class ResetController {
 
         databaseSeeder.run();
 
-        return ResponseEntity.ok(Map.of("message", "Banco H2 restaurado com sucesso para os dados originais do seed.json!"));
+        return ResponseEntity.ok(Map.of("message", "H2 database successfully reset to original seed.json data!"));
     }
 }

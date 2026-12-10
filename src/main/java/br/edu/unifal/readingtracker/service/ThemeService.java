@@ -27,7 +27,7 @@ public class ThemeService {
     public Theme findById(Long id) {
         return themeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Tema não encontrado com o ID: " + id));
+                        HttpStatus.NOT_FOUND, "Theme not found with ID: " + id));
     }
 
     @Transactional

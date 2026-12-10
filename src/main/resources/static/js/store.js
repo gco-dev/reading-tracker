@@ -225,7 +225,7 @@ async function deleteAuthor(id) {
     return null;
   } catch (error) {
     if (error.status === 409 && !error.payload?.message && !error.payload?.errors) {
-      error.message = 'Não é possível excluir este autor pois existem livros vinculados a ele.';
+      error.message = 'Cannot delete this author as there are books linked to them.';
     }
     throw error;
   }
