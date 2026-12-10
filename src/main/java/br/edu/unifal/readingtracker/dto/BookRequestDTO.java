@@ -1,30 +1,34 @@
 package br.edu.unifal.readingtracker.dto;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public class BookRequestDTO {
 
-    @NotBlank(message = "O título é obrigatório")
+    @NotBlank(message = "Book title is required")
     private String title;
 
-    @NotNull(message = "O ano de publicação é obrigatório")
-    @Min(value = -5000, message = "O ano de publicação deve ser igual ou superior a -5000 (a.C.)")
-    @Max(value = 2027, message = "O ano de publicação não pode ultrapassar 2027")
+    @NotNull(message = "Publication year is required")
+    @Min(value = -5000, message = "Publication year must be -5000 (BC) or later")
+    @Max(value = 2027, message = "Publication year cannot be in the future")
     private Integer publicationYear;
 
-    @NotEmpty(message = "Informe ao menos um autor")
+    @NotEmpty(message = "At least one author must be selected")
     private List<Long> authorIds;
 
-    @NotEmpty(message = "Informe ao menos um tema")
+    @NotEmpty(message = "At least one theme must be selected")
     private List<Long> themeIds;
 
-    @Min(value = -5000, message = "O ano de leitura deve ser igual ou superior a -5000 (a.C.)")
-    @Max(value = 2027, message = "O ano de leitura não pode ultrapassar 2027")
+    @Min(value = -5000, message = "Year read must be -5000 (BC) or later")
+    @Max(value = 2027, message = "Year read cannot be in the future")
     private Integer yearRead;
 
-    @Min(value = 0, message = "A nota mínima é 0.0")
-    @Max(value = 10, message = "A nota máxima é 10.0")
+    @Min(value = 0, message = "Minimum grade is 0.0")
+    @Max(value = 10, message = "Maximum grade is 10.0")
     private Double grade;
 
     private String status;
@@ -33,8 +37,15 @@ public class BookRequestDTO {
     public BookRequestDTO() {
     }
 
-    public BookRequestDTO(String title, Integer publicationYear, List<Long> authorIds, List<Long> themeIds,
-            String status, Integer yearRead, Double grade, Integer priority) {
+    public BookRequestDTO(
+            String title,
+            Integer publicationYear,
+            List<Long> authorIds,
+            List<Long> themeIds,
+            String status,
+            Integer yearRead,
+            Double grade,
+            Integer priority) {
         this.title = title;
         this.publicationYear = publicationYear;
         this.authorIds = authorIds;
@@ -77,14 +88,6 @@ public class BookRequestDTO {
         this.themeIds = themeIds;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
     public Integer getYearRead() {
         return yearRead;
     }
@@ -99,6 +102,14 @@ public class BookRequestDTO {
 
     public void setGrade(Double grade) {
         this.grade = grade;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public Integer getPriority() {
