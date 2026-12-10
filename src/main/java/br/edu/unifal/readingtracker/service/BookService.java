@@ -29,7 +29,8 @@ public class BookService {
     private final ThemeRepository themeRepository;
     private final ReadingRepository readingRepository;
 
-    public BookService(BookRepository bookRepository,
+    public BookService(
+            BookRepository bookRepository,
             AuthorRepository authorRepository,
             ThemeRepository themeRepository,
             ReadingRepository readingRepository) {
@@ -102,10 +103,11 @@ public class BookService {
 
     @Transactional
     public void delete(Long id) {
-        bookRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Book not found with ID: " + id));
+        if (!bookRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Book not found with ID: " + id);
+        }
 
         readingRepository.deleteByBookId(id);
         bookRepository.deleteById(id);
